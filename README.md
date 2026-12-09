@@ -36,3 +36,14 @@
    npm run lint
    npm run build
    ```
+
+## CI/CD (GitHub Actions + GitHub Pages)
+
+Workflow อยู่ที่ [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) โดยจะทำงานเมื่อมี `push` หรือ `pull_request` เข้า branch `main` (หรือกดสั่งรันเองจากแท็บ **Actions**):
+
+1. **เปิดใช้งาน GitHub Pages:** ไปที่ **Settings → Pages** แล้วเลือก **Source: GitHub Actions**
+2. **เพิ่ม Repository Secrets:** ไปที่ **Settings → Secrets and variables → Actions** แล้วเพิ่ม:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+3. **ตั้งค่า Redirect URL ใน Supabase Auth (ถ้าเปิดยืนยันอีเมล):** เพิ่ม `https://chonlasitk003.github.io/std-supabase/` ใน **Authentication → URL Configuration** ของ Supabase Dashboard
+
